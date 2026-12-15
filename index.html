@@ -296,7 +296,7 @@ form.f{display:flex;flex-direction:column;gap:16px}
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script type="application/json" id="seed">[{"body": "hahjdakjsjhdjkhwrwrew", "createdAt": "2026-12-15T04:04:01.512Z", "excerpt": "", "kind": "Bài viết", "title": "KHAI MẠC PHÒNG ĐÀM PHÁN 1.5°C", "type": "article", "id": "w0uxtapkw5qq4q9pzw0q"}, {"createdAt": "2026-12-15T03:08:00.000Z", "excerpt": "Mỗi cặp ngoặc vuông là một cuộc thương lượng chưa xong. Hướng dẫn đọc bản nháp cho người không phải chuyên gia.", "kind": "Phân tích", "sample": true, "title": "Đọc cách ngoặc vuông quyết định số phận một văn kiện", "type": "article", "id": "mau-01"}, {"createdAt": "2026-12-15T03:07:00.000Z", "excerpt": "Điều gì xảy ra khi thời hạn đã hết mà văn bản vẫn còn nhiều chỗ để trống.", "kind": "Video", "sample": true, "title": "Hậu trường một phiên họp kéo dài đến sáng", "type": "video", "id": "mau-02"}, {"createdAt": "2026-12-15T03:06:00.000Z", "excerpt": "Từ lời kêu gọi của các nước dễ tổn thương đến mục tiêu nằm trong Thỏa thuận Paris.", "kind": "Giải thích", "sample": true, "title": "Vì sao các quốc đảo nhỏ gắn bó với con số 1,5°C", "type": "article", "id": "mau-03"}, {"createdAt": "2026-12-15T03:05:00.000Z", "excerpt": "Thuật ngữ, các nhóm đàm phán và cách theo dõi một kỳ họp, gói gọn trong một bản PDF.", "kind": "Sổ tay", "sample": true, "title": "Sổ tay đàm phán khí hậu cho người mới", "type": "pub", "id": "mau-04"}, {"createdAt": "2026-12-15T03:04:00.000Z", "excerpt": "Bản rút gọn dành cho người chỉ có một phút để theo dõi tin đàm phán.", "kind": "Chuỗi bài", "sample": true, "title": "5 thuật ngữ bạn sẽ nghe trong mọi phiên họp", "type": "social", "id": "mau-05"}, {"createdAt": "2026-12-15T03:03:00.000Z", "excerpt": "Ai đóng góp, ai nhận, và vì sao con số luôn là điểm nghẽn.", "kind": "Video", "sample": true, "title": "Giải thích trong 3 phút: tài chính khí hậu là gì", "type": "video", "id": "mau-06"}, {"createdAt": "2026-12-15T03:02:00.000Z", "excerpt": "Ghi chép ngắn từ các phiên họp kín và hành lang đàm phán.", "kind": "Nhật ký", "sample": true, "title": "Nhật ký phòng họp: những điều không có trong thông cáo báo chí", "type": "article", "id": "mau-07"}, {"createdAt": "2026-12-15T03:01:00.000Z", "excerpt": "Các cột mốc chính của tiến trình đàm phán khí hậu toàn cầu.", "kind": "Infographic", "sample": true, "title": "Hành trình từ Rio đến Paris trên một trang", "type": "pub", "id": "mau-08"}]</script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
 (function(){
   /* ============ CẤU HÌNH: dán 2 giá trị lấy từ Supabase (xem hướng dẫn) ============ */
@@ -491,7 +491,7 @@ form.f{display:flex;flex-direction:column;gap:16px}
   }
   function loadPosts(){
     return state.sb.from('posts').select('*').order('created_at',{ascending:false}).limit(200).then(function(r){
-      if(r.error){state.error='Không đọc được nội dung lúc này. Hãy tải lại trang.'}
+      if(r.error){state.error='Không đọc được nội dung: '+r.error.message}
       else{state.posts=(r.data||[]).map(rowToPost);state.error=''}
       state.ready=true;render();
     });
