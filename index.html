@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Phòng đàm phán 1,5°C</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Trang tin và truyền thông về đàm phán khí hậu, tiếng Việt. Người đọc lọc và đọc bài viết, video, ấn phẩm PDF và bài mạng xã hội; biên tập viên đăng nội dung mới kèm ảnh bìa và tệp đính kèm. Giao diện tông xanh lam đậm và cam, giống một tòa soạn điện tử hoặc blog tin tức.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{
+  --bg:#EAF0F2; --surface:#FFFFFF; --ink:#0C2230; --muted:#4A6270; --line:#C9D6DC;
+  --accent:#C73E1D; --accent-ink:#FFFFFF; --teal:#0F6E7A; --signal:#F0714F; --chip:#FBE3DB; --chip-ink:#8F2A12;
+  --band:#0C2230; --band-ink:#EAF0F2; --band-muted:#A9BDC8; --band-line:#3B5666; --field:#FFFFFF;
+  --display:'Space Grotesk',system-ui,sans-serif; --body:'Be Vietnam Pro',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0A171E; --surface:#12262F; --ink:#E6EEF1; --muted:#9DB3BE; --line:#243D49;
+  --accent:#F0714F; --accent-ink:#0A171E; --teal:#5FC0CC; --signal:#F0714F; --chip:#3A1D14; --chip-ink:#FFB59E;
+  --band:#050E13; --band-ink:#E6EEF1; --band-muted:#9DB3BE; --band-line:#2C4A5B; --field:#0A171E; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0A171E; --surface:#12262F; --ink:#E6EEF1; --muted:#9DB3BE; --line:#243D49;
+  --accent:#F0714F; --accent-ink:#0A171E; --teal:#5FC0CC; --signal:#F0714F; --chip:#3A1D14; --chip-ink:#FFB59E;
+  --band:#050E13; --band-ink:#E6EEF1; --band-muted:#9DB3BE; --band-line:#2C4A5B; --field:#0A171E; color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;margin:0}
+a{color:var(--ink)} a:hover{color:var(--accent)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+h1,h2,h3,h4{font-family:var(--display);margin:0;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap-in{padding-left:16px;padding-right:16px}
+@media(min-width:700px){.wrap-in{padding-left:16px;padding-right:16px}}
+.eyebrow{font-family:var(--display);font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 24px;border-radius:999px;border:2px solid transparent;font-weight:600;font-size:16px;cursor:pointer;text-decoration:none}
+.btn-primary{background:var(--accent);color:var(--accent-ink)} .btn-primary:hover{color:var(--accent-ink);filter:brightness(1.08)}
+.btn-ghost{background:transparent;border-color:var(--ink);color:var(--ink)}
+.btn-dark{background:var(--ink);color:var(--bg)} .btn-dark:hover{color:var(--bg)}
+.btn[disabled]{opacity:.55;cursor:default}
+
+/* header */
+header.top{padding-block:20px}
+header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand .dot{width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:700;font-size:15px}
+.brand .name{font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:-.01em}
+nav.main{display:flex;flex-wrap:wrap;align-items:center;gap:8px 8px}
+nav.main button{background:none;border:0;cursor:pointer;min-height:44px;padding:0 14px;font-weight:500;font-size:15px;border-radius:999px}
+nav.main button:hover{color:var(--accent)}
+
+/* hero */
+.hero{padding-block:40px 72px}
+.hero .wrap{display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+.hero-l{flex:1 1 480px;min-width:0;display:flex;flex-direction:column;gap:24px}
+.hero h1{font-weight:700;font-size:clamp(38px,5.6vw,68px);line-height:1.04;letter-spacing:-.025em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lead{font-size:19px;max-width:540px;color:var(--muted)}
+.hero-r{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.draft{background:var(--surface);border-radius:6px;padding:28px;display:flex;flex-direction:column;gap:16px;border:1px solid var(--line)}
+.draft .meta{display:flex;justify-content:space-between;gap:12px;font-family:var(--display);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.draft p.t{font-size:18px;line-height:1.7}
+.br{background:var(--chip);color:var(--chip-ink);padding:1px 4px;border-radius:3px}
+.draft .note{font-size:14px;color:var(--muted)}
+.gauge{background:var(--band);color:var(--band-ink);border-radius:6px;padding:28px;display:flex;flex-direction:column;gap:18px}
+.gauge .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.gauge .big{font-family:var(--display);font-weight:700;font-size:44px;line-height:1;letter-spacing:-.02em}
+.gauge .small{font-size:14px;color:var(--band-muted)}
+.ticks{display:flex;align-items:flex-end;justify-content:space-between;height:56px;border-bottom:2px solid var(--band-line)}
+.ticks i{display:block;width:2px;height:16px;background:#6F8A98}
+.ticks i.mid{width:4px;height:56px;background:var(--signal)}
+.ticks i.end{height:32px;background:var(--band-muted)}
+.scale{display:flex;justify-content:space-between;font-family:var(--display);font-size:13px;color:var(--band-muted)}
+.scale b{color:var(--signal)}
+
+/* glossary */
+.gloss{background:var(--surface);padding-block:64px}
+.gloss .wrap{display:flex;flex-direction:column;gap:32px}
+.gloss h2,.sec-h h2{font-weight:700;font-size:34px;line-height:1.15;letter-spacing:-.015em}
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px}
+.term{border-top:3px solid var(--ink);padding-top:18px;display:flex;flex-direction:column;gap:10px}
+.term h3{font-size:22px} .term p{color:var(--muted)}
+
+/* feed */
+.feed{padding-block:72px}
+.feed .wrap{display:flex;flex-direction:column;gap:28px}
+.sec-h{display:flex;flex-direction:column;gap:8px}
+.tools{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:transparent;cursor:pointer;font-size:15px;font-weight:500}
+.tab[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:600}
+.search{flex:1 1 220px;max-width:340px;min-width:0;position:relative}
+.search input{width:100%;height:44px;border-radius:999px;border:2px solid var(--line);background:var(--field);padding:0 18px}
+.admin{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between;background:var(--chip);color:var(--chip-ink);border-radius:6px;padding:14px 18px}
+.admin span{font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.thumb{height:158px;position:relative;display:flex;align-items:flex-end;padding:16px;overflow:hidden}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.th-article{background:#CFE0E4 repeating-linear-gradient(0deg,#CFE0E4 0 14px,#BDD3D9 14px 16px)}
+.th-video{background:#0C2230;align-items:center;justify-content:center}
+.th-pub{background:#E4DCCB;align-items:center;justify-content:center}
+.th-social{background:var(--signal)}
+.thumb .mark,.thumb .quote{font-family:var(--display);font-weight:700;font-size:44px;line-height:1;color:#0F6E7A}
+.thumb .quote{color:#0C2230}
+.play{width:56px;height:56px;border-radius:50%;background:var(--signal);display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.play::after{content:"";width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #0C2230;margin-left:4px}
+.play.over{position:absolute;left:16px;bottom:16px}
+.book{width:88px;height:120px;background:#0F6E7A;border-radius:2px;box-shadow:4px 4px 0 #0C2230;padding:10px;display:flex;flex-direction:column;justify-content:space-between;color:#fff}
+.book b{font-family:var(--display);font-size:20px;line-height:1}
+.book::after{content:"";width:30px;height:3px;background:#F0714F}
+.card .body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.kind{font-family:var(--display);font-weight:500;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);display:flex;flex-wrap:wrap;gap:6px 10px}
+.kind .tag{background:var(--chip);color:var(--chip-ink);padding:0 8px;border-radius:999px;letter-spacing:.04em;text-transform:none;font-family:var(--body)}
+.card h3{font-size:20px;line-height:1.25}
+.card h3 button{all:unset;cursor:pointer;display:block}
+.card h3 button:hover{color:var(--accent)}
+.card h3 button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.card .ex{font-size:15px;color:var(--muted);overflow-wrap:anywhere}
+.card .foot{margin-top:auto;padding-top:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.card .foot button{background:none;border:0;padding:8px 0;font-weight:600;color:var(--ink);cursor:pointer;white-space:nowrap}
+.card .foot button:hover{color:var(--accent)}
+.empty{grid-column:1/-1;background:var(--surface);border:1px dashed var(--line);border-radius:6px;padding:40px 24px;text-align:center;color:var(--muted)}
+
+/* cta */
+.cta{padding-bottom:72px}
+.cta .box{background:var(--teal);color:#fff;border-radius:6px;padding:40px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.cta h2{font-size:30px;line-height:1.15;max-width:560px}
+.cta p{color:#E2F1F3;margin-top:8px;max-width:560px}
+.cta .btn{background:#0C2230;color:#fff}
+
+footer.bottom{background:var(--band);color:var(--band-muted);padding-block:44px}
+footer.bottom .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between}
+footer .fn{font-family:var(--display);font-weight:700;font-size:20px;color:var(--band-ink)}
+
+/* overlays */
+.overlay{position:fixed;inset:0;z-index:50;background:rgba(5,14,19,.72);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.panel{background:var(--surface);color:var(--ink);width:100%;max-width:760px;border-radius:8px;margin:auto 0;padding:32px;display:flex;flex-direction:column;gap:18px;position:relative;min-width:0}
+.panel .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--bg);cursor:pointer;font-size:22px;line-height:1}
+.panel h2{font-size:28px;line-height:1.2;padding-right:44px}
+.panel .cover{width:100%;max-height:380px;object-fit:cover;border-radius:6px}
+.panel video{width:100%;border-radius:6px;background:#000;max-height:440px}
+.panel .txt{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;line-height:1.7}
+.panel .acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.panel .meta{color:var(--muted);font-size:14px}
+form.f{display:flex;flex-direction:column;gap:16px}
+.fld{display:flex;flex-direction:column;gap:6px}
+.fld label{font-weight:600;font-size:14px}
+.fld .hint{font-size:13px;color:var(--muted)}
+.fld input[type=text],.fld input[type=url],.fld select,.fld textarea{width:100%;border-radius:8px;border:2px solid var(--line);background:var(--field);padding:10px 14px;min-height:44px}
+.fld textarea{min-height:140px;resize:vertical}
+.fld input[type=file]{font-size:14px;max-width:100%}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.status{min-height:22px;font-size:14px;color:var(--muted)} .status.err{color:var(--accent)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;z-index:60;font-size:15px;max-width:calc(100% - 32px)}
+@media (prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-2px)}}
+@media(max-width:520px){.panel{padding:24px 18px}.cta .box{padding:28px 20px}}
+.linklike{background:none;border:0;padding:12px 0;font-size:15px;color:var(--band-muted);cursor:pointer;text-decoration:underline}.linklike:hover{color:var(--band-ink)}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="dot">1,5</span><span class="name">Phòng đàm phán 1,5°C</span></a>
+    <nav class="main" aria-label="Chuyên mục">
+      <button type="button" data-go="article">Bài viết</button>
+      <button type="button" data-go="video">Video</button>
+      <button type="button" data-go="pub">Ấn phẩm</button>
+      <button type="button" data-go="social">Mạng xã hội</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-l">
+      <span class="eyebrow">Báo chí và truyền thông về đàm phán khí hậu</span>
+      <h1>Nơi từng dấu ngoặc vuông quyết định ngưỡng <em>1,5°C</em></h1>
+      <p class="lead">Bài phân tích, video và ấn phẩm giúp người đọc theo dõi những gì diễn ra phía sau cánh cửa phòng họp, bằng ngôn ngữ dễ hiểu.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;padding-top:8px">
+        <button type="button" class="btn btn-primary" data-go="all">Đọc nội dung mới nhất</button>
+        <button type="button" class="btn btn-ghost" data-go="video">Xem video</button>
+      </div>
+    </div>
+    <div class="hero-r">
+      <div class="draft">
+        <div class="meta"><span>Bản nháp văn kiện</span><span>Minh họa</span></div>
+        <p class="t">Các Bên <span class="br">[quyết tâm / khuyến khích]</span> thúc đẩy nỗ lực <span class="br">[chuyển dịch khỏi / loại bỏ dần]</span> nhiên liệu hóa thạch, nhằm giữ mức tăng nhiệt độ toàn cầu trong ngưỡng 1,5°C.</p>
+        <p class="note">Trong văn bản đàm phán, phần đặt trong ngoặc vuông là phần các bên chưa thống nhất.</p>
+      </div>
+      <div class="gauge">
+        <div class="row"><span class="big">1,5°C</span><span class="small">So với thời tiền công nghiệp</span></div>
+        <div class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="mid"></i><i></i><i></i><i></i><i></i><i class="end"></i></div>
+        <div class="scale" aria-hidden="true"><span>1,0°C</span><b>1,5°C</b><span>2,0°C</span></div>
+        <p class="small">Thỏa thuận Paris (2015) đặt mục tiêu giữ mức tăng nhiệt độ thấp hơn hẳn 2°C và nỗ lực hướng tới 1,5°C.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gloss">
+  <div class="wrap">
+    <div class="sec-h" style="max-width:640px"><span class="eyebrow">Từ điển phòng đàm phán</span><h2>Ba thuật ngữ bạn sẽ nghe trong mọi phiên họp</h2></div>
+    <div class="terms">
+      <div class="term"><h3>Ngoặc vuông</h3><p>Đánh dấu phần câu chữ chưa được các bên đồng thuận. Càng nhiều ngoặc vuông, càng nhiều việc còn phải thương lượng.</p></div>
+      <div class="term"><h3>NDC</h3><p>Đóng góp do quốc gia tự quyết định: cam kết giảm phát thải mà mỗi nước tự xây dựng và nộp theo Thỏa thuận Paris.</p></div>
+      <div class="term"><h3>Kiểm kê toàn cầu</h3><p>Quá trình đánh giá định kỳ xem thế giới đã tiến gần mục tiêu của Thỏa thuận Paris đến đâu (Global Stocktake).</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="feed" id="noi-dung">
+  <div class="wrap">
+    <div class="sec-h"><span class="eyebrow">Mới đăng</span><h2>Tất cả nội dung</h2></div>
+    <div class="admin" id="admin" hidden>
+      <span>Bạn đang xem với quyền biên tập. Nội dung bạn đăng hiện ngay với mọi người.</span>
+      <div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" class="btn btn-dark" id="btn-new">Đăng nội dung mới</button><button type="button" class="btn btn-ghost" id="btn-logout" style="border-color:currentColor">Đăng xuất</button></div>
+    </div>
+    <div class="tools">
+      <div class="tabs" id="tabs" role="group" aria-label="Lọc theo loại"></div>
+      <div class="search"><label for="q" style="position:absolute;left:-9999px">Tìm nội dung</label><input id="q" type="search" placeholder="Tìm theo tiêu đề hoặc từ khóa"></div>
+    </div>
+    <div class="grid" id="grid" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div class="box">
+      <div><h2>Có tư liệu muốn đưa lên phòng đàm phán?</h2><p>Bài viết, video, ấn phẩm hay chuỗi bài mạng xã hội đều được đăng tại đây. Biên tập viên của trang đăng trực tiếp, kèm ảnh bìa và tệp đính kèm.</p></div>
+      <button type="button" class="btn" id="btn-cta">Đăng nội dung</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="bottom">
+  <div class="wrap">
+    <div style="max-width:420px;display:flex;flex-direction:column;gap:10px"><span class="fn">Phòng đàm phán 1,5°C</span><p>Đưa đàm phán khí hậu ra khỏi phòng họp và đến gần người đọc.</p></div>
+    <div><button type="button" class="linklike" id="btn-login" hidden>Đăng nhập biên tập</button></div>
+  </div>
+</footer>
+
+<div class="overlay" id="reader" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="r-title">
+    <button type="button" class="x" id="r-close" aria-label="Đóng">&times;</button>
+    <div class="kind" id="r-kind"></div>
+    <h2 id="r-title"></h2>
+    <div class="meta" id="r-meta"></div>
+    <div id="r-media"></div>
+    <p class="txt" id="r-txt"></p>
+    <div class="acts" id="r-acts"></div>
+  </div>
+</div>
+
+<div class="overlay" id="composer" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="c-title">
+    <button type="button" class="x" id="c-close" aria-label="Đóng">&times;</button>
+    <h2 id="c-title">Đăng nội dung mới</h2>
+    <form class="f" id="form" novalidate>
+      <div class="two">
+        <div class="fld"><label for="f-type">Loại nội dung</label>
+          <select id="f-type"><option value="article">Bài viết</option><option value="video">Video</option><option value="pub">Ấn phẩm</option><option value="social">Mạng xã hội</option></select></div>
+        <div class="fld"><label for="f-kind">Nhãn chuyên mục</label><input id="f-kind" type="text" maxlength="40" placeholder="Ví dụ: Phân tích, Phỏng vấn, Infographic"></div>
+      </div>
+      <div class="fld"><label for="f-title">Tiêu đề</label><input id="f-title" type="text" maxlength="160" required></div>
+      <div class="fld"><label for="f-ex">Đoạn dẫn</label><input id="f-ex" type="text" maxlength="260" placeholder="Một hoặc hai câu hiện trên thẻ nội dung"></div>
+      <div class="fld"><label for="f-body">Nội dung đầy đủ</label><textarea id="f-body" maxlength="20000"></textarea><span class="hint">Văn bản thuần. Xuống dòng sẽ được giữ nguyên.</span></div>
+      <div class="two">
+        <div class="fld"><label for="f-cover">Ảnh bìa</label><input id="f-cover" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><span class="hint">PNG, JPG, WebP hoặc GIF, tối đa 45 MB.</span></div>
+        <div class="fld"><label for="f-file">Tệp đính kèm</label><input id="f-file" type="file" accept="application/pdf,video/mp4,video/webm"><span class="hint">PDF cho ấn phẩm, MP4 hoặc WebM cho video, tối đa 45 MB.</span></div>
+      </div>
+      <div class="fld"><label for="f-url">Liên kết ngoài</label><input id="f-url" type="url" placeholder="https://"><span class="hint">Ví dụ: video trên YouTube, bài gốc, bài đăng mạng xã hội. Phải bắt đầu bằng https://</span></div>
+      <div class="status" id="c-status" role="status"></div>
+      <div class="acts" style="display:flex;gap:12px;flex-wrap:wrap">
+        <button type="submit" class="btn btn-primary" id="c-submit">Đăng</button>
+        <button type="button" class="btn btn-ghost" id="c-cancel">Hủy</button>
+      </div>
+    </form>
+  </div>
+</div>
+<div class="overlay" id="login" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="l-title" style="max-width:440px">
+    <button type="button" class="x" id="l-close" aria-label="Đóng">&times;</button>
+    <h2 id="l-title">Đăng nhập biên tập</h2>
+    <form class="f" id="login-form" novalidate>
+      <div class="fld"><label for="l-email">Email</label><input id="l-email" type="text" inputmode="email" autocomplete="username"></div>
+      <div class="fld"><label for="l-pass">Mật khẩu</label><input id="l-pass" type="password" autocomplete="current-password"></div>
+      <div class="status" id="l-status" role="status"></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap"><button type="submit" class="btn btn-primary" id="l-submit">Đăng nhập</button><button type="button" class="btn btn-ghost" id="l-cancel">Hủy</button></div>
+    </form>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script type="application/json" id="seed">[{"body": "hahjdakjsjhdjkhwrwrew", "createdAt": "2026-12-15T04:04:01.512Z", "excerpt": "", "kind": "Bài viết", "title": "KHAI MẠC PHÒNG ĐÀM PHÁN 1.5°C", "type": "article", "id": "w0uxtapkw5qq4q9pzw0q"}, {"createdAt": "2026-12-15T03:08:00.000Z", "excerpt": "Mỗi cặp ngoặc vuông là một cuộc thương lượng chưa xong. Hướng dẫn đọc bản nháp cho người không phải chuyên gia.", "kind": "Phân tích", "sample": true, "title": "Đọc cách ngoặc vuông quyết định số phận một văn kiện", "type": "article", "id": "mau-01"}, {"createdAt": "2026-12-15T03:07:00.000Z", "excerpt": "Điều gì xảy ra khi thời hạn đã hết mà văn bản vẫn còn nhiều chỗ để trống.", "kind": "Video", "sample": true, "title": "Hậu trường một phiên họp kéo dài đến sáng", "type": "video", "id": "mau-02"}, {"createdAt": "2026-12-15T03:06:00.000Z", "excerpt": "Từ lời kêu gọi của các nước dễ tổn thương đến mục tiêu nằm trong Thỏa thuận Paris.", "kind": "Giải thích", "sample": true, "title": "Vì sao các quốc đảo nhỏ gắn bó với con số 1,5°C", "type": "article", "id": "mau-03"}, {"createdAt": "2026-12-15T03:05:00.000Z", "excerpt": "Thuật ngữ, các nhóm đàm phán và cách theo dõi một kỳ họp, gói gọn trong một bản PDF.", "kind": "Sổ tay", "sample": true, "title": "Sổ tay đàm phán khí hậu cho người mới", "type": "pub", "id": "mau-04"}, {"createdAt": "2026-12-15T03:04:00.000Z", "excerpt": "Bản rút gọn dành cho người chỉ có một phút để theo dõi tin đàm phán.", "kind": "Chuỗi bài", "sample": true, "title": "5 thuật ngữ bạn sẽ nghe trong mọi phiên họp", "type": "social", "id": "mau-05"}, {"createdAt": "2026-12-15T03:03:00.000Z", "excerpt": "Ai đóng góp, ai nhận, và vì sao con số luôn là điểm nghẽn.", "kind": "Video", "sample": true, "title": "Giải thích trong 3 phút: tài chính khí hậu là gì", "type": "video", "id": "mau-06"}, {"createdAt": "2026-12-15T03:02:00.000Z", "excerpt": "Ghi chép ngắn từ các phiên họp kín và hành lang đàm phán.", "kind": "Nhật ký", "sample": true, "title": "Nhật ký phòng họp: những điều không có trong thông cáo báo chí", "type": "article", "id": "mau-07"}, {"createdAt": "2026-12-15T03:01:00.000Z", "excerpt": "Các cột mốc chính của tiến trình đàm phán khí hậu toàn cầu.", "kind": "Infographic", "sample": true, "title": "Hành trình từ Rio đến Paris trên một trang", "type": "pub", "id": "mau-08"}]</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+(function(){
+  /* ============ CẤU HÌNH: dán 2 giá trị lấy từ Supabase (xem hướng dẫn) ============ */
+  var SUPABASE_URL = 'https://zarjwtihjugxgtpcxwhp.supabase.co/rest/v1/';
+  var SUPABASE_KEY = 'sb_publishable_GrLHXyhfinDFASnFq77ixg_2x7boeDo';
+  /* ================================================================================= */
+
+  var TYPES={article:'Bài viết',video:'Video',pub:'Ấn phẩm',social:'Mạng xã hội'};
+  var CTA={article:'Đọc bài',video:'Xem video',pub:'Xem ấn phẩm',social:'Xem bài đăng'};
+  var BUCKET='media', MAX_MB=45;
+  var state={posts:[],filter:'all',q:'',canEdit:false,sb:null,ready:false,error:''};
+  var $=function(s){return document.querySelector(s)};
+  function h(tag,attrs){
+    var e=document.createElement(tag);
+    for(var k in (attrs||{})){var v=attrs[k];
+      if(k==='class')e.className=v;
+      else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),v);
+      else if(v===true)e.setAttribute(k,'');
+      else if(v!==false&&v!=null)e.setAttribute(k,v);}
+    for(var i=2;i<arguments.length;i++){var c=arguments[i];
+      if(c==null||c===false)continue;
+      if(Array.isArray(c)){c.forEach(function(x){if(x)e.append(x.nodeType?x:document.createTextNode(x))});continue}
+      e.append(c.nodeType?c:document.createTextNode(c));}
+    return e;
+  }
+  function isHttps(u){return typeof u==='string'&&/^https:\/\//i.test(u)}
+  function fmtDate(iso){try{var d=new Date(iso);return isNaN(d)?'':d.toLocaleDateString('vi-VN')}catch(e){return ''}}
+  var toastT;
+  function toast(msg){var t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){t.hidden=true},3200)}
+  function rowToPost(r){return{id:r.id,type:r.type,kind:r.kind,title:r.title,excerpt:r.excerpt,body:r.body,url:r.url,
+    coverUrl:r.cover_url,coverPath:r.cover_path,fileUrl:r.file_url,filePath:r.file_path,fileType:r.file_type,createdAt:r.created_at}}
+
+  /* ---------- feed ---------- */
+  function renderTabs(){
+    var box=$('#tabs');box.textContent='';
+    [['all','Tất cả']].concat(Object.keys(TYPES).map(function(k){return[k,TYPES[k]]})).forEach(function(p){
+      box.append(h('button',{type:'button',class:'tab','aria-pressed':String(state.filter===p[0]),onclick:function(){state.filter=p[0];render()}},p[1]));
+    });
+  }
+  function thumb(p){
+    var box=h('div',{class:'thumb th-'+p.type});
+    if(isHttps(p.coverUrl)){
+      box.append(h('img',{src:p.coverUrl,alt:'',loading:'lazy'}));
+      if(p.type==='video')box.append(h('span',{class:'play over'}));
+    }else if(p.type==='video')box.append(h('span',{class:'play'}));
+    else if(p.type==='pub')box.append(h('span',{class:'book'},h('b',null,'1,5°C')));
+    else box.append(h(p.type==='social'?'span':'span',{class:p.type==='social'?'quote':'mark'},'“'));
+    return box;
+  }
+  function card(p){
+    var open=function(){openReader(p)};
+    return h('article',{class:'card'},
+      thumb(p),
+      h('div',{class:'body'},
+        h('div',{class:'kind'},p.kind||TYPES[p.type]||'',p.sample?h('span',{class:'tag'},'Nội dung mẫu'):null),
+        h('h3',null,h('button',{type:'button',onclick:open},p.title||'(Không có tiêu đề)')),
+        p.excerpt?h('p',{class:'ex'},p.excerpt):null,
+        h('div',{class:'foot'},h('span',null,fmtDate(p.createdAt)),h('button',{type:'button',onclick:open,'aria-label':(CTA[p.type]||'Xem')+': '+(p.title||'')},(CTA[p.type]||'Xem')+' →'))
+      ));
+  }
+  function render(){
+    renderTabs();
+    $('#admin').hidden=!state.canEdit;
+    $('#btn-cta').hidden=!state.canEdit;
+    $('#btn-login').hidden=!state.sb||state.canEdit;
+    var grid=$('#grid');grid.textContent='';
+    if(state.error){grid.append(h('div',{class:'empty'},state.error));return}
+    if(!state.ready){grid.append(h('div',{class:'empty'},'Đang tải nội dung…'));return}
+    var q=state.q.trim().toLowerCase();
+    var list=state.posts.filter(function(p){
+      if(state.filter!=='all'&&p.type!==state.filter)return false;
+      if(!q)return true;
+      return ((p.title||'')+' '+(p.excerpt||'')+' '+(p.kind||'')).toLowerCase().indexOf(q)>=0;
+    });
+    if(!list.length){
+      grid.append(h('div',{class:'empty'},state.posts.length?'Không có nội dung khớp với bộ lọc.':'Chưa có nội dung nào.'+(state.canEdit?' Bấm “Đăng nội dung mới” để bắt đầu.':'')));return;
+    }
+    list.forEach(function(p){grid.append(card(p))});
+  }
+
+  /* ---------- reader ---------- */
+  var lastFocus=null,delTimer=null;
+  function openReader(p){
+    lastFocus=document.activeElement;
+    $('#r-kind').textContent='';$('#r-kind').append(p.kind||TYPES[p.type]||'');
+    if(p.sample)$('#r-kind').append(h('span',{class:'tag'},'Nội dung mẫu'));
+    $('#r-title').textContent=p.title||'';
+    $('#r-meta').textContent=fmtDate(p.createdAt);
+    var media=$('#r-media');media.textContent='';
+    var cover=isHttps(p.coverUrl)?p.coverUrl:null;
+    if(isHttps(p.fileUrl)&&/^video\//.test(p.fileType||'')){
+      var v=h('video',{controls:true,preload:'metadata',src:p.fileUrl});
+      if(cover)v.setAttribute('poster',cover);media.append(v);
+    }else if(cover){media.append(h('img',{class:'cover',src:cover,alt:''}))}
+    $('#r-txt').textContent=p.body||p.excerpt||'';
+    var acts=$('#r-acts');acts.textContent='';
+    if(isHttps(p.fileUrl)&&p.fileType==='application/pdf')acts.append(h('a',{class:'btn btn-primary',href:p.fileUrl,target:'_blank',rel:'noopener'},'Mở tệp PDF'));
+    if(isHttps(p.url))acts.append(h('a',{class:'btn btn-ghost',href:p.url,target:'_blank',rel:'noopener noreferrer'},'Mở liên kết gốc'));
+    if(state.canEdit&&state.sb&&p.id&&!p.sample){
+      var del=h('button',{type:'button',class:'btn btn-ghost'},'Xóa nội dung này');
+      del.addEventListener('click',function(){
+        if(del.dataset.arm!=='1'){del.dataset.arm='1';del.textContent='Bấm lần nữa để xóa hẳn';clearTimeout(delTimer);delTimer=setTimeout(function(){del.dataset.arm='';del.textContent='Xóa nội dung này'},4000);return}
+        del.disabled=true;
+        state.sb.from('posts').delete().eq('id',p.id).then(function(r){
+          if(r.error)throw r.error;
+          var paths=[p.coverPath,p.filePath].filter(Boolean);
+          if(paths.length)state.sb.storage.from(BUCKET).remove(paths);
+          closeReader();toast('Đã xóa nội dung');return loadPosts();
+        }).catch(function(){del.disabled=false;toast('Không xóa được. Hãy thử lại.')});
+      });
+      acts.append(del);
+    }
+    $('#reader').hidden=false;document.body.style.overflow='hidden';
+    $('#r-close').focus();
+  }
+  function closeReader(){
+    var v=document.querySelector('#r-media video');if(v)v.pause();
+    $('#reader').hidden=true;document.body.style.overflow='';
+    if(lastFocus&&lastFocus.focus)lastFocus.focus();
+  }
+
+  /* ---------- composer ---------- */
+  function setStatus(id,msg,err){var s=$(id);s.textContent=msg||'';s.className='status'+(err?' err':'')}
+  function openComposer(){
+    if(!state.sb||!state.canEdit)return;
+    lastFocus=document.activeElement;
+    $('#form').reset();setStatus('#c-status','');$('#c-submit').disabled=false;
+    $('#composer').hidden=false;document.body.style.overflow='hidden';$('#f-title').focus();
+  }
+  function closeComposer(){
+    $('#composer').hidden=true;document.body.style.overflow='';
+    if(lastFocus&&lastFocus.focus)lastFocus.focus();
+  }
+  function upload(file){
+    if(!file)return Promise.resolve(null);
+    var ext=((file.name.split('.').pop()||'bin')+'').toLowerCase().replace(/[^a-z0-9]/g,'')||'bin';
+    var path=Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.'+ext;
+    return state.sb.storage.from(BUCKET).upload(path,file,{contentType:file.type,upsert:false}).then(function(r){
+      if(r.error)throw r.error;
+      return{path:path,url:state.sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl};
+    });
+  }
+  function submitForm(ev){
+    ev.preventDefault();
+    var title=$('#f-title').value.trim();
+    if(!title){setStatus('#c-status','Hãy nhập tiêu đề.',true);$('#f-title').focus();return}
+    var url=$('#f-url').value.trim();
+    if(url&&!isHttps(url)){setStatus('#c-status','Liên kết ngoài phải bắt đầu bằng https://',true);$('#f-url').focus();return}
+    var cover=$('#f-cover').files[0]||null, file=$('#f-file').files[0]||null;
+    var coverOk=['image/png','image/jpeg','image/webp','image/gif'];
+    var fileOk=['application/pdf','video/mp4','video/webm'];
+    if(cover&&coverOk.indexOf(cover.type)<0){setStatus('#c-status','Ảnh bìa phải là PNG, JPG, WebP hoặc GIF.',true);return}
+    if(file&&fileOk.indexOf(file.type)<0){setStatus('#c-status','Tệp đính kèm phải là PDF, MP4 hoặc WebM.',true);return}
+    if((cover&&cover.size>MAX_MB*1048576)||(file&&file.size>MAX_MB*1048576)){setStatus('#c-status','Tệp lớn hơn '+MAX_MB+' MB.',true);return}
+    var type=$('#f-type').value;
+    $('#c-submit').disabled=true;setStatus('#c-status','Đang tải tệp lên…');
+    upload(cover).then(function(c){return upload(file).then(function(f){return[c,f]})}).then(function(r){
+      setStatus('#c-status','Đang đăng…');
+      var row={type:type,kind:$('#f-kind').value.trim()||TYPES[type],title:title,excerpt:$('#f-ex').value.trim(),body:$('#f-body').value.trim()};
+      if(url)row.url=url;
+      if(r[0]){row.cover_url=r[0].url;row.cover_path=r[0].path}
+      if(r[1]){row.file_url=r[1].url;row.file_path=r[1].path;row.file_type=file.type}
+      return state.sb.from('posts').insert(row);
+    }).then(function(r){
+      if(r.error)throw r.error;
+      closeComposer();toast('Đã đăng nội dung');return loadPosts();
+    }).catch(function(e){
+      $('#c-submit').disabled=false;
+      setStatus('#c-status','Chưa đăng được: '+((e&&e.message)||'lỗi không rõ')+'. Kiểm tra bạn còn đăng nhập và đã chạy tệp thiết lập.',true);
+    });
+  }
+
+  /* ---------- đăng nhập biên tập ---------- */
+  function openLogin(){lastFocus=document.activeElement;setStatus('#l-status','');$('#login').hidden=false;document.body.style.overflow='hidden';$('#l-email').focus()}
+  function closeLogin(){$('#login').hidden=true;document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+  function submitLogin(ev){
+    ev.preventDefault();
+    var email=$('#l-email').value.trim(),pw=$('#l-pass').value;
+    if(!email||!pw){setStatus('#l-status','Nhập email và mật khẩu.',true);return}
+    $('#l-submit').disabled=true;setStatus('#l-status','Đang đăng nhập…');
+    state.sb.auth.signInWithPassword({email:email,password:pw}).then(function(r){
+      $('#l-submit').disabled=false;
+      if(r.error){setStatus('#l-status','Email hoặc mật khẩu chưa đúng.',true);return}
+      $('#l-pass').value='';closeLogin();toast('Đã đăng nhập');
+    });
+  }
+
+  /* ---------- dữ liệu ---------- */
+  function loadSnapshot(){
+    try{state.posts=JSON.parse(document.getElementById('seed').textContent)}catch(e){state.posts=[]}
+    state.canEdit=false;state.ready=true;state.error='';render();
+  }
+  function loadPosts(){
+    return state.sb.from('posts').select('*').order('created_at',{ascending:false}).limit(200).then(function(r){
+      if(r.error){state.error='Không đọc được nội dung lúc này. Hãy tải lại trang.'}
+      else{state.posts=(r.data||[]).map(rowToPost);state.error=''}
+      state.ready=true;render();
+    });
+  }
+
+  /* ---------- nối sự kiện ---------- */
+  function goFilter(f){
+    state.filter=f;render();
+    var el=$('#noi-dung');if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+  }
+  document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){goFilter(b.getAttribute('data-go'))})});
+  $('#q').addEventListener('input',function(e){state.q=e.target.value;render()});
+  $('#btn-new').addEventListener('click',openComposer);
+  $('#btn-cta').addEventListener('click',openComposer);
+  $('#btn-login').addEventListener('click',openLogin);
+  $('#btn-logout').addEventListener('click',function(){state.sb.auth.signOut().then(function(){toast('Đã đăng xuất')})});
+  $('#r-close').addEventListener('click',closeReader);
+  $('#c-close').addEventListener('click',closeComposer);
+  $('#c-cancel').addEventListener('click',closeComposer);
+  $('#l-close').addEventListener('click',closeLogin);
+  $('#l-cancel').addEventListener('click',closeLogin);
+  $('#reader').addEventListener('click',function(e){if(e.target===this)closeReader()});
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Escape')return;
+    if(!$('#reader').hidden)closeReader();else if(!$('#composer').hidden)closeComposer();else if(!$('#login').hidden)closeLogin();
+  });
+  $('#form').addEventListener('submit',submitForm);
+  $('#login-form').addEventListener('submit',submitLogin);
+
+  /* ---------- khởi động ---------- */
+  render();
+  var configured=window.supabase&&/^https:\/\/.+\.supabase\.co/.test(SUPABASE_URL)&&SUPABASE_KEY.length>20;
+  if(!configured){loadSnapshot();return}
+  try{
+    state.sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+    state.sb.auth.getSession().then(function(r){state.canEdit=!!(r.data&&r.data.session);render()});
+    state.sb.auth.onAuthStateChange(function(_e,session){state.canEdit=!!session;render()});
+    loadPosts();
+  }catch(e){loadSnapshot()}
+})();
+</script>
+</html>
